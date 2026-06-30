@@ -1,0 +1,603 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #120c1f 0%, #1a0b2e 100%);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --neon-pink: #ff007f;
+    --neon-cyan: #00f3ff;
+    --neon-lime: #ccff00;
+    --text-main: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Replace 'your-image.jpg' with the actual name of your local file */
+    background: linear-gradient(135deg, rgba(18, 12, 31, 0.9) 0%, rgba(26, 11, 46, 0.9) 100%), url('your-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .funky-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Base Entrance Animation */
+.animate-fade-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Neon Gradient Card Style */
+.funky-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.funky-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    transition: transform 0.6s ease;
+}
+
+.funky-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.2);
+}
+
+/* Modern inputs */
+.form-control {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 2px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--neon-pink) !important;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4) !important;
+}
+
+.form-control:disabled {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Funky Neon Buttons */
+.btn-funky-primary {
+    background: linear-gradient(45deg, var(--neon-pink), #ff0055);
+    color: white !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 2rem;
+    box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-funky-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 0, 127, 0.6);
+}
+
+.btn-funky-secondary {
+    background: transparent;
+    color: var(--neon-cyan) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 12px;
+    padding: 0.8rem 2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-funky-secondary:hover {
+    background: var(--neon-cyan);
+    color: #120c1f !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+/* Modernized list styles */
+.funky-list-group .list-group-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.funky-list-group .list-group-item a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.funky-list-group .list-group-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-lime);
+    transform: translateX(5px);
+}
+
+/* --- Styling for Untouched PHP Elements in Results --- */
+.results-container h2 {
+    color: var(--neon-cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.results-container h3 {
+    color: var(--neon-lime);
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    border-left: 4px solid var(--neon-lime);
+    padding-left: 10px;
+}
+
+.results-container p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.results-container table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    margin-top: 1rem;
+    margin-bottom: 2.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.results-container th, 
+.results-container td {
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.results-container th {
+    background: rgba(0, 243, 255, 0.1);
+    color: var(--neon-cyan);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.results-container td {
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.results-container tr:hover td {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   ADVANCED PREMIUM DATA TELEMETRY (SEARCH RESULTS OVERRIDES)
+   ========================================================================== */
+
+/* Main Results Section Title */
+.results-container h2 {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 2rem 0 1.5rem 0;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+/* Club Header Title */
+.results-container h3 {
+    color: var(--neon-lime, #ccff00);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Statistics & Metrics Summary Blocks (Total Distance / Avg Power) */
+.results-container p {
+    background: rgba(0, 243, 255, 0.03);
+    border-left: 4px solid var(--neon-cyan, #00f3ff);
+    padding: 14px 20px;
+    border-radius: 4px 12px 12px 4px;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'SF Mono', SFMono-Regular, Consolas, monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.02);
+}
+
+/* Switch color for alternate statistic lines */
+.results-container p + p {
+    border-left-color: var(--neon-lime, #ccff00);
+    background: rgba(204, 255, 0, 0.02);
+}
+
+/* Transforming the Table into Custom Floating Row Cards */
+.results-container table {
+    width: 100%;
+    border-collapse: separate !important; /* Allows rows to float apart */
+    border-spacing: 0 12px !important;    /* Controls space between rows */
+    border: none !important;              /* Removals of ugly default borders */
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+/* Table Column Headers Styling */
+.results-container th {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 16px 4px 16px !important;
+}
+
+/* Individual Telemetry Data Grid Cells */
+.results-container td {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 16px 18px !important;
+    color: #ffffff !important;
+    font-size: 0.95rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card Left Boundary Curve + Neon Status Stripe */
+.results-container td:first-child {
+    border-left: 3px solid var(--neon-cyan, #00f3ff) !important;
+    border-top-left-radius: 12px !important;
+    border-bottom-left-radius: 12px !important;
+    font-weight: 600;
+}
+
+/* Card Right Boundary Curve */
+.results-container td:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+/* Interactive Hover States for Row Modules */
+.results-container tr:hover td {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-top-color: rgba(0, 243, 255, 0.25) !important;
+    border-bottom-color: rgba(0, 243, 255, 0.25) !important;
+    cursor: default;
+}
+
+/* Change accent indicator to lime green on row hover */
+.results-container tr:hover td:first-child {
+    border-left-color: var(--neon-lime, #ccff00) !important;
+    padding-left: 22px !important; /* Micro-interaction slide effect */
+}
+
+/* ==========================================================================
+   PARTICIPANT MANAGEMENT ROSTER STYLES (UNTOUCHED PHP TARGETING)
+   ========================================================================== */
+
+/* Reshaping the Table Layout into Floating Strip Modules */
+.participants-management-container table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 10px !important;
+    border: none !important;
+    margin: 1rem 0;
+}
+
+/* Headings Row formatting */
+.participants-management-container th {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 16px 8px 16px !important;
+}
+
+/* Individual Cell Matrix Styles */
+.participants-management-container td {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 14px 16px !important;
+    color: #ffffff !important;
+    font-size: 0.95rem;
+    vertical-align: middle;
+    transition: all 0.2s ease;
+}
+
+/* Unique Boundary Accent Shapes */
+.participants-management-container td:first-child {
+    border-left: 3px solid var(--neon-cyan, #00f3ff) !important;
+    border-top-left-radius: 12px !important;
+    border-bottom-left-radius: 12px !important;
+    font-weight: bold;
+    font-family: 'SF Mono', Consolas, monospace;
+}
+
+.participants-management-container td:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    color: rgba(255, 255, 255, 0.1); /* Mask/fade the raw text pipe '|' string automatically */
+}
+
+/* Row Hover Interactive Feedbacks */
+.participants-management-container tr:hover td {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-top-color: rgba(0, 243, 255, 0.2) !important;
+    border-bottom-color: rgba(0, 243, 255, 0.2) !important;
+}
+
+/* Base button restructuring for raw action links */
+.participants-management-container td a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    margin: 0 4px;
+    vertical-align: middle;
+}
+
+/* Target Edit Links via Attribute Pattern Selector */
+.participants-management-container td a[href*="edit_participant.php"] {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: var(--neon-cyan, #00f3ff) !important;
+}
+
+.participants-management-container td a[href*="edit_participant.php"]:hover {
+    background: var(--neon-cyan, #00f3ff);
+    color: #000000 !important;
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+}
+
+/* Target Delete Links via Attribute Pattern Selector */
+.participants-management-container td a[href*="delete.php"] {
+    background: rgba(255, 7, 58, 0.1);
+    border: 1px solid rgba(255, 7, 58, 0.3);
+    color: #ff073a !important;
+}
+
+.participants-management-container td a[href*="delete.php"]:hover {
+    background: #ff073a;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(255, 7, 58, 0.4);
+}
+
+/* ==========================================================================
+   ADVANCED FORM COMPONENT OVERHAUL (FOR RAW UNTAGGED HTML LABELS)
+   ========================================================================== */
+
+/* Styling the title header of the telemetry panel */
+.telemetry-card-title {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Force layout restructuring of plain form nodes by turning text lines into Flex nodes */
+.edit-page-wrapper form {
+    display: flex;
+    flex-direction: column;
+    color: rgba(255, 255, 255, 0.5); /* Formats plain text labels globally */
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Decomposing and hiding the hardcoded <br> breaks to layout via standard component gaps */
+.edit-page-wrapper form br {
+    display: none !important;
+}
+
+/* Premium styling targeting form text input nodes */
+.edit-page-wrapper form input[type="text"] {
+    display: block;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 0.95rem;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none; /* Keeps input values looking clean and normal */
+    margin-top: 6px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+}
+
+/* Active focus illumination glow states */
+.edit-page-wrapper form input[type="text"]:focus {
+    background-color: rgba(0, 243, 255, 0.04) !important;
+    border-color: var(--neon-cyan, #00f3ff) !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.25) !important;
+    outline: none;
+}
+
+/* Custom design definitions for non-modifiable/disabled user parameters */
+.edit-page-wrapper form input[type="text"]:disabled {
+    background-color: rgba(0, 0, 0, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.03) !important;
+    color: rgba(255, 255, 255, 0.3) !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Transforming standard raw input submit buttons into neon actionable blocks */
+.edit-page-wrapper form input[type="submit"] {
+    background: rgba(0, 243, 255, 0.08) !important;
+    border: 1px solid var(--neon-cyan, #00f3ff) !important;
+    color: var(--neon-cyan, #00f3ff) !important;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.edit-page-wrapper form input[type="submit"]:hover {
+    background: var(--neon-cyan, #00f3ff) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   DELETE PARTICIPANT MODULE (CRITICAL ACTION STYLING)
+   ========================================================================== */
+
+/* Danger Icon Glow */
+.drop-shadow-danger {
+    filter: drop-shadow(0 0 15px rgba(255, 7, 58, 0.6));
+    color: #ff073a !important;
+}
+
+/* Intercepting and styling the raw paragraph echoes */
+.delete-page-wrapper > p {
+    background: rgba(255, 7, 58, 0.05);
+    border: 1px solid rgba(255, 7, 58, 0.2);
+    padding: 16px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Highlighting the exact name parameter generated by PHP */
+.delete-page-wrapper > p strong {
+    color: #ff073a;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 7, 58, 0.4);
+}
+
+/* Form structure wrapper */
+.delete-page-wrapper form {
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* Reshaping the raw submit button into a Neon Red Delete Action */
+.delete-page-wrapper form input[type="submit"] {
+    background: rgba(255, 7, 58, 0.1) !important;
+    border: 1px solid #ff073a !important;
+    color: #ff073a !important;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.delete-page-wrapper form input[type="submit"]:hover {
+    background: #ff073a !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(255, 7, 58, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Reshaping the raw "Cancel" and "Back to participants" echo links */
+.delete-page-wrapper > a {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+}
+
+.delete-page-wrapper > a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.3);
+}

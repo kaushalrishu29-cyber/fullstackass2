@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Register your interest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex align-items-center min-vh-100 py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 animate-fade-up">
+                
+                <div class="mb-4">
+                    <a href="." class="btn btn-funky-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Back to index
+                    </a>
+                </div>
+                
+                <div class="funky-card">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-user-plus fa-3x text-info mb-3"></i>
+                        <h1 class="h3 text-white">Register your interest for future events</h1>
+                        <p class="text-white-50 small">Sign up to get notified about upcoming cycling mini-tournaments in your city.</p>
+                    </div>
+                    
+                    <form action="register.php" method="POST">
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-white-50 small fw-semibold">Firstname</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-white-50" style="border: 2px solid rgba(255,255,255,0.15); border-radius: 12px 0 0 12px;">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" name="firstname" class="form-control border-start-0" style="border-radius: 0 12px 12px 0;" placeholder="e.g. Alex" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-white-50 small fw-semibold">Surname</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-white-50" style="border: 2px solid rgba(255,255,255,0.15); border-radius: 12px 0 0 12px;">
+                                    <i class="fa-solid fa-user-tag"></i>
+                                </span>
+                                <input type="text" name="surname" class="form-control border-start-0" style="border-radius: 0 12px 12px 0;" placeholder="e.g. Smith" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-white-50 small fw-semibold">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-white-50" style="border: 2px solid rgba(255,255,255,0.15); border-radius: 12px 0 0 12px;">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <input type="email" name="email" class="form-control border-start-0" style="border-radius: 0 12px 12px 0;" placeholder="alex.smith@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-check p-3 rounded mb-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                            <input type="checkbox" name="terms" value="1" class="form-check-input ms-0 me-2" id="termsCondition" required>
+                            <label class="form-check-label text-white-50 small" for="termsCondition">
+                                Do you accept the terms and conditions?
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-funky-primary w-100 py-2.5">
+                            <i class="fa-solid fa-paper-plane me-2"></i>Submit
+                        </button>
+                        
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
